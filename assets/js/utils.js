@@ -1,5 +1,5 @@
 /**
- * PodWave Store - Utility Functions
+ * Troy Vapes Store - Utility Functions
  */
 
 /**

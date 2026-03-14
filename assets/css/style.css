@@ -2,120 +2,576 @@
 @tailwind components;
 @tailwind utilities;
 
-/**
- * PodWave Store - Global Styles
- */
+/* ============================================
+   TROY VAPES - Premium Design System
+   ============================================ */
 
 :root {
-    --orange: #FF6321;
-    --blue-neon: #00D4FF;
-    --black: #000000;
-    --white: #FFFFFF;
-    --glass: rgba(255, 255, 255, 0.05);
-    --glass-border: rgba(255, 255, 255, 0.1);
+    --gold: #F5A623;
+    --gold-light: #FFD07B;
+    --gold-dark: #C47D10;
+    --accent: #FF6321;
+    --accent-glow: rgba(245, 166, 35, 0.4);
+    --cyan: #00D4FF;
+    --green: #22c55e;
+    --bg-primary: #0A0A0A;
+    --bg-secondary: #111111;
+    --bg-card: #161616;
+    --bg-elevated: #1A1A1A;
+    --glass: rgba(255, 255, 255, 0.03);
+    --glass-hover: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-border-hover: rgba(245, 166, 35, 0.3);
+    --text-primary: #FFFFFF;
+    --text-secondary: rgba(255, 255, 255, 0.6);
+    --text-muted: rgba(255, 255, 255, 0.35);
+    --radius-sm: 12px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+* {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
 }
 
 body {
-    font-family: 'Inter', sans-serif;
-    background-color: var(--black);
-    color: var(--white);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
     overflow-x: hidden;
+    line-height: 1.6;
 }
 
-/* Typography */
-.text-orange { color: var(--orange); }
-.border-orange { border: 1px solid var(--orange); }
-.bg-orange { background: var(--orange); }
-
-/* Components */
-.button-orange {
-    background: var(--orange);
-    transition: all 0.3s ease;
+::selection {
+    background: var(--gold);
+    color: black;
 }
 
-.button-orange:hover {
-    opacity: 0.9;
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+    background: rgba(245, 166, 35, 0.3);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold);
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+.header-blur {
+    background: rgba(10, 10, 10, 0.7);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+.header-cta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+    transition: all var(--transition-fast);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.header-cta:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: white;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn-primary {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--accent) 100%);
+    color: white;
+    font-weight: 700;
+    border: none;
+    transition: all var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(245, 166, 35, 0.25);
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--gold) 100%);
+    opacity: 0;
+    transition: opacity var(--transition-smooth);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(245, 166, 35, 0.35);
+}
+
+.btn-primary:hover::before {
+    opacity: 1;
+}
+
+.btn-primary span, .btn-primary a {
+    position: relative;
+    z-index: 1;
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    color: white;
+    font-weight: 600;
+    transition: all var(--transition-smooth);
+}
+
+.btn-secondary:hover {
+    border-color: var(--gold);
+    background: rgba(245, 166, 35, 0.08);
     transform: translateY(-2px);
 }
 
+.button-orange {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--accent) 100%);
+    transition: all var(--transition-smooth);
+    box-shadow: 0 4px 15px rgba(245, 166, 35, 0.25);
+}
+
+.button-orange:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(245, 166, 35, 0.4);
+}
+
+/* ============================================
+   GLASS CARDS
+   ============================================ */
 .glass-card {
-    background: var(--glass);
-    backdrop-filter: blur(10px);
+    background: var(--bg-card);
     border: 1px solid var(--glass-border);
-    transition: transform 0.3s ease, border-color 0.3s ease;
+    transition: all var(--transition-smooth);
+    will-change: transform;
 }
 
 .glass-card:hover {
-    transform: scale(1.02);
-    border-color: var(--orange);
+    transform: translateY(-6px);
+    border-color: var(--glass-border-hover);
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.4),
+        0 0 30px rgba(245, 166, 35, 0.06);
 }
 
-/* Badges */
+/* ============================================
+   PRODUCT CARDS
+   ============================================ */
+.product-card {
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all var(--transition-smooth);
+    will-change: transform;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--glass-border-hover);
+    box-shadow:
+        0 25px 50px rgba(0, 0, 0, 0.5),
+        0 0 40px rgba(245, 166, 35, 0.08);
+}
+
+.product-card .product-image {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1;
+}
+
+.product-card .product-image img {
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.08);
+}
+
+.product-card .product-image .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity var(--transition-smooth);
+    display: flex;
+    align-items: flex-end;
+    padding: 1.5rem;
+}
+
+.product-card:hover .product-image .overlay {
+    opacity: 1;
+}
+
+/* ============================================
+   PROMO CARDS
+   ============================================ */
+.promo-card {
+    border: 1.5px solid rgba(34, 197, 94, 0.4) !important;
+    position: relative;
+}
+
+.promo-card::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.15);
+    pointer-events: none;
+}
+
 .promo-badge-green {
-    background: #22c55e;
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
     color: white;
     font-weight: 800;
     text-transform: uppercase;
-    font-size: 0.7rem;
-    letter-spacing: 1px;
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
 }
 
-.promo-card {
-    border: 2px solid #22c55e !important;
-    box-shadow: 0 0 15px rgba(34, 197, 94, 0.2);
-}
-
-/* Custom Scrollbar */
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #111; }
-::-webkit-scrollbar-thumb {
-    background: var(--orange);
-    border-radius: 10px;
-}
-
-/* Animations & Gradients */
+/* ============================================
+   HERO
+   ============================================ */
 .hero-gradient {
-    background: radial-gradient(circle at 50% 50%, rgba(255, 99, 33, 0.1) 0%, transparent 70%);
+    background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(245, 166, 35, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 60%, rgba(255, 99, 33, 0.06) 0%, transparent 50%);
 }
 
-/* Modal */
-#product-modal { transition: opacity 0.3s ease; }
+.hero-title {
+    background: linear-gradient(135deg, #FFFFFF 0%, rgba(255, 255, 255, 0.8) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-accent {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ============================================
+   SEARCH
+   ============================================ */
+.search-wrapper {
+    position: relative;
+}
+
+.search-input {
+    width: 100%;
+    background: var(--bg-card) !important;
+    border: 1.5px solid var(--glass-border) !important;
+    border-radius: 100px;
+    padding: 14px 48px 14px 24px;
+    color: white !important;
+    font-size: 0.875rem;
+    transition: all var(--transition-smooth);
+    outline: none;
+}
+
+.search-input::placeholder {
+    color: var(--text-muted);
+}
+
+.search-input:focus {
+    border-color: var(--gold) !important;
+    box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.1);
+    background: var(--bg-elevated) !important;
+}
+
+/* ============================================
+   CATEGORY PILLS
+   ============================================ */
+.category-pill {
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 1.5px solid var(--glass-border);
+    background: transparent;
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.category-pill:hover {
+    border-color: rgba(245, 166, 35, 0.3);
+    color: white;
+}
+
+.category-pill.active {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--accent) 100%);
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 4px 12px rgba(245, 166, 35, 0.3);
+}
+
+/* ============================================
+   STATS CARDS
+   ============================================ */
+.stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    text-align: center;
+    transition: all var(--transition-smooth);
+}
+
+.stat-card:hover {
+    border-color: var(--glass-border-hover);
+    transform: translateY(-4px);
+}
+
+/* ============================================
+   MODAL
+   ============================================ */
+#product-modal {
+    transition: opacity 0.3s ease;
+}
+
 .modal-content {
-    transform: scale(0.9);
-    transition: transform 0.3s ease;
+    transform: scale(0.95) translateY(20px);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    background: var(--bg-secondary);
+    border: 1px solid var(--glass-border);
 }
-#product-modal.active .modal-content { transform: scale(1); }
 
-/* Star Rating */
+#product-modal.active .modal-content {
+    transform: scale(1) translateY(0);
+}
+
+/* ============================================
+   STAR RATING
+   ============================================ */
 .star-rating {
     display: flex;
     flex-direction: row-reverse;
     justify-content: flex-end;
+    gap: 2px;
 }
+
 .star-rating input { display: none; }
+
 .star-rating label {
     font-size: 1.5rem;
-    color: #444;
+    color: rgba(255, 255, 255, 0.15);
     cursor: pointer;
-    transition: color 0.2s;
+    transition: color var(--transition-fast), transform var(--transition-fast);
 }
+
+.star-rating label:hover {
+    transform: scale(1.2);
+}
+
 .star-rating label:hover,
 .star-rating label:hover ~ label,
 .star-rating input:checked ~ label {
-    color: #fbbf24;
+    color: var(--gold);
 }
 
-/* Admin Specific */
+/* ============================================
+   ADMIN INPUTS
+   ============================================ */
 input, select, textarea {
-    background: rgba(255, 255, 255, 0.05) !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    background: var(--bg-card) !important;
+    border: 1px solid var(--glass-border) !important;
     color: white !important;
     outline: none;
-    transition: border-color 0.3s;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    border-radius: var(--radius-sm);
 }
 
 input:focus, select:focus, textarea:focus {
-    border-color: var(--orange) !important;
+    border-color: var(--gold) !important;
+    box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.1);
 }
 
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(245, 166, 35, 0.2); }
+    50% { box-shadow: 0 0 40px rgba(245, 166, 35, 0.4); }
+}
+
+.animate-fade-up {
+    animation: fadeUp 0.6s ease-out both;
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.4s ease-out both;
+}
+
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+
+/* Scroll-triggered animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================================
+   FLOATING WHATSAPP
+   ============================================ */
+.whatsapp-float {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 200;
+    width: 56px;
+    height: 56px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+    transition: all var(--transition-smooth);
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1) translateY(-2px);
+    box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
+}
+
+/* ============================================
+   UTILITIES
+   ============================================ */
 .hidden { display: none; }
+
+.text-gradient-gold {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.border-gradient {
+    border-image: linear-gradient(135deg, var(--gold), var(--accent)) 1;
+}
+
+.divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--glass-border), transparent);
+}
+
+/* ============================================
+   MOBILE OPTIMIZATIONS
+   ============================================ */
+@media (max-width: 768px) {
+    .hero-gradient {
+        background:
+            radial-gradient(ellipse 100% 60% at 50% -20%, rgba(245, 166, 35, 0.15) 0%, transparent 60%);
+    }
+
+    .glass-card:hover,
+    .product-card:hover {
+        transform: translateY(-4px);
+    }
+
+    .whatsapp-float {
+        bottom: 16px;
+        right: 16px;
+        width: 52px;
+        height: 52px;
+    }
+
+    /* Safe area for iPhone notch/home indicator */
+    .safe-bottom {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+}
+
+@media (max-width: 480px) {
+    .product-card:hover {
+        transform: none;
+    }
+}
+
+/* iPhone safe areas */
+@supports (padding: max(0px)) {
+    body {
+        padding-left: max(0px, env(safe-area-inset-left));
+        padding-right: max(0px, env(safe-area-inset-right));
+    }
+}
+
+/* ============================================
+   GRID LAYOUT VARIANTS
+   ============================================ */
+.product-grid-modern {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+@media (min-width: 1280px) {
+    .product-grid-modern {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .product-grid-modern {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+}

@@ -1,5 +1,5 @@
 /**
- * PodWave Store - Authentication Module
+ * Troy Vapes Store - Authentication Module
  * Handles Supabase Auth integration
  */
 

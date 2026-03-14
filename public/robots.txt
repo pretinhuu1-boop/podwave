@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://podwave.store/sitemap.xml
+Sitemap: https://troyvapes.store/sitemap.xml

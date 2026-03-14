@@ -31,9 +31,9 @@ export const openProductModal = async (product, onReviewSubmit) => {
     const flavorsContainer = document.getElementById('modal-flavors');
     if (flavorsContainer) {
         flavorsContainer.innerHTML = '';
-        const flavorData = product.flavor || product.flavors;
+        const flavorData = product.flavors || product.flavor;
         if (flavorData) {
-            const flavors = flavorData.split(',').map(f => f.trim());
+            const flavors = Array.isArray(flavorData) ? flavorData : flavorData.split(',').map(f => f.trim());
             flavors.forEach(flavor => {
                 const span = document.createElement('span');
                 span.className = 'px-3 py-1 bg-white/10 border border-white/10 rounded-full text-[10px] font-bold uppercase tracking-widest text-white/80';

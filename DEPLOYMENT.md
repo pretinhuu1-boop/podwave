@@ -1,4 +1,4 @@
-# Guia de Implantação - PodWave Store
+# Guia de Implantação - Troy Vapes Store
 
 Este projeto foi otimizado para implantação em plataformas de hospedagem estática modernas.
 

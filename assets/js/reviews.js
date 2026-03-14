@@ -1,5 +1,5 @@
 /**
- * PodWave Store - Reviews Service
+ * Troy Vapes Store - Reviews Service
  */
 
 import { supabase } from './supabase.js';

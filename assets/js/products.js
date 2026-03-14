@@ -1,6 +1,8 @@
-import { supabase } from './supabase.js'
+import { supabase, isSupabaseConfigured } from './supabase.js'
 
 export const getProducts = async () => {
+    if (!isSupabaseConfigured) return []
+
     const { data, error } = await supabase
         .from('products')
         .select('*')
